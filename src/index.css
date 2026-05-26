@@ -1,0 +1,234 @@
+:root {
+  /* Chocolate and Beige Liquid Theme */
+  --bg-color: #F8F5F1; /* Soft cream background */
+  --glass-bg: rgba(255, 255, 255, 0.65); 
+  --glass-border: rgba(216, 195, 165, 0.8); /* Warm Beige Border #D8C3A5 */
+  --glass-shadow: 0 8px 32px 0 rgba(90, 62, 54, 0.08); /* Chocolate Shadow */
+  
+  --text-main: #3D2A25; /* Dark espresso for maximum readability */
+  --text-muted: #7A635C; /* Soft brown for secondary text */
+  --accent: #5A3E36; /* Chocolate Brown #5A3E36 */
+  
+  /* Earthy Semantic Colors (Replacing Neon) */
+  --danger: #B45342; /* Earthy Rust/Terracotta */
+  --danger-bg: rgba(180, 83, 66, 0.1);
+  --safe: #688059; /* Earthy Sage Green */
+  --safe-bg: rgba(104, 128, 89, 0.1);
+}
+
+body {
+  margin: 0;
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: var(--bg-color);
+  /* Liquid gradient using Warm Beige and Soft Chocolate */
+  background-image: 
+    radial-gradient(at 0% 0%, rgba(216, 195, 165, 0.35) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, rgba(90, 62, 54, 0.08) 0, transparent 50%), 
+    radial-gradient(at 50% 100%, rgba(216, 195, 165, 0.25) 0, transparent 50%);
+  color: var(--text-main);
+  min-height: 100vh;
+}
+
+/* --- LIQUID NAVIGATION --- */
+.liquid-nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5vh 5vw;
+  margin: 2vh 2vw;
+  border-radius: 50px;
+}
+
+.nav-brand {
+  font-weight: 700;
+  font-size: 1.25rem;
+  letter-spacing: -0.5px;
+  color: var(--accent);
+}
+
+.nav-links a {
+  margin-left: 2vw;
+  text-decoration: none;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links a:hover {
+  color: var(--accent);
+}
+
+/* --- LIQUID CONTAINERS --- */
+.liquid-container {
+  width: 90vw;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2vh 0;
+}
+
+.liquid-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 2vw;
+}
+
+.liquid-column-right {
+  display: flex;
+  flex-direction: column;
+  gap: 2vh;
+}
+
+@media (max-width: 900px) {
+  .liquid-grid { grid-template-columns: 1fr; }
+}
+
+/* --- GLASSMORPHISM PANELS --- */
+.glass-panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  border-radius: 24px;
+  padding: 3vh 2vw;
+  display: flex;
+  flex-direction: column;
+}
+
+.glass-panel h2 {
+  margin: 0 0 2vh 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+/* --- LIQUID BUTTONS & FORMS --- */
+.form-group {
+  margin-bottom: 1.5vh;
+}
+
+.form-group label {
+  display: block;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5vh;
+}
+
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 1vh 1vw;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255,255,255,0.7);
+  color: var(--text-main);
+  box-sizing: border-box;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus, .form-group select:focus {
+  outline: none;
+  background: rgba(255,255,255,0.95);
+  border-color: var(--accent);
+}
+
+.liquid-btn {
+  display: inline-block;
+  width: 100%;
+  padding: 1.5vh 2vw;
+  border: none;
+  border-radius: 16px;
+  background: var(--accent); /* Chocolate Brown */
+  color: white;
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  box-sizing: border-box;
+}
+
+.liquid-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 20px rgba(90, 62, 54, 0.25); /* Chocolate Glow */
+}
+
+.liquid-btn:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* --- HOME PAGE HERO --- */
+.home-page {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80vh;
+}
+
+.hero-section {
+  text-align: center;
+  padding: 8vh 4vw;
+  max-width: 650px;
+}
+
+.hero-content h1 {
+  font-size: clamp(2.5rem, 4vw, 3.5rem);
+  margin-bottom: 2vh;
+  letter-spacing: -1px;
+  color: var(--text-main);
+}
+
+.hero-content h1 p {
+  font-size: clamp(1.2rem, 2vw, 1.8rem);
+  color: var(--accent);
+  margin-top: 1vh;
+}
+
+.hero-content > p {
+  color: var(--text-muted);
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 4vh;
+}
+
+/* --- FEED & COMPONENTS --- */
+.chart-container {
+  flex: 1;
+  min-height: 250px;
+}
+
+.empty-state {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.feed-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.feed-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.5vh 0;
+  border-bottom: 1px solid rgba(216, 195, 165, 0.3); /* Warm Beige Divider */
+}
+
+.prediction-result {
+  margin-top: 2vh;
+  padding: 2vh;
+  border-radius: 16px;
+  text-align: center;
+}
+
+.prediction-result.high-risk { background: var(--danger-bg); color: var(--danger); border: 1px solid rgba(180, 83, 66, 0.2); }
+.prediction-result.routine { background: var(--safe-bg); color: var(--safe); border: 1px solid rgba(104, 128, 89, 0.2); }
+.prediction-prob { font-size: 2.5rem; font-weight: 700; }
