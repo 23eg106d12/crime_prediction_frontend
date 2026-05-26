@@ -34,7 +34,8 @@ export default function PredictionDashboard() {
 
   const fetchAlerts = useCallback(async () => {
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/dashboard/alerts');
+      // --- UPDATED: Live Render URL for Alerts ---
+      const response = await fetch('https://crime-prediction-backend.onrender.com/api/dashboard/alerts');
       if (!response.ok) throw new Error("Backend error");
       const data = await response.json();
       setRecentAlerts(data);
@@ -86,7 +87,8 @@ export default function PredictionDashboard() {
     };
 
     try {
-      const response = await fetch('http://127.0.0.1:8000/api/predict', {
+      // --- UPDATED: Live Render URL for Predictions ---
+      const response = await fetch('https://crime-prediction-backend.onrender.com/api/predict', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(mlPayload) 
@@ -207,12 +209,10 @@ export default function PredictionDashboard() {
               {prediction ? (
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={chartData} margin={{ top: 20, right: 30, left: 0, bottom: 0 }}>
-                    {/* Updated to Warm Beige Grid Lines */}
                     <CartesianGrid strokeDasharray="3 3" stroke="rgba(216, 195, 165, 0.6)" vertical={false} />
                     <XAxis dataKey="name" stroke="#7A635C" tick={{fill: '#7A635C'}} />
                     <YAxis type="number" domain={[0, 100]} stroke="#7A635C" tick={{fill: '#7A635C'}} unit="%" />
                     <Tooltip content={<CustomTooltip />} cursor={{fill: 'transparent'}} />
-                    {/* Updated to Earthy Rust Red for Threshold */}
                     <ReferenceLine y={70} stroke="#B45342" strokeDasharray="3 3" label={{ position: 'top', value: 'Threshold', fill: '#B45342', fontSize: 12 }} />
                     <Bar dataKey="value" barSize={80} radius={[8, 8, 0, 0]}>
                       {chartData.map((entry, index) => (
@@ -239,7 +239,6 @@ export default function PredictionDashboard() {
                       <span className="feed-title" style={{ color: '#B45342', fontWeight: 'bold' }}>Alert #{alert.id}</span>
                       <span className="feed-desc">Dist: {alert.district_encoded} | Area: {alert.area_type_encoded}</span>
                     </div>
-                    {/* Updated to Earthy Rust Red */}
                     <div className="feed-prob" style={{ background: 'rgba(180, 83, 66, 0.1)', color: '#B45342', padding: '4px 8px', borderRadius: '4px', fontWeight: 'bold', border: '1px solid rgba(180, 83, 66, 0.2)' }}>
                       {(alert.risk_probability * 100).toFixed(1)}%
                     </div>
